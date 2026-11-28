@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>맘마톡 | 매주 카톡으로 받는 제철 유아식</title>
+<style>
+:root{--bg:#fffaf3;--card:#fff;--tx:#3a2f27;--mu:#85766a;--ac:#f08a3c;--ac2:#fdebd8;--bd:#f1e4d3;--kk:#fee500;--bub:#fff;--chat:#b9cde0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1814;--card:#2a231d;--tx:#f3e9de;--mu:#a89888;--ac:#f39a52;--ac2:#3b2c20;--bd:#3d332a;--bub:#3a332c;--chat:#2c3a48}}
+:root[data-theme="dark"]{--bg:#1d1814;--card:#2a231d;--tx:#f3e9de;--mu:#a89888;--ac:#f39a52;--ac2:#3b2c20;--bd:#3d332a;--bub:#3a332c;--chat:#2c3a48}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6}
+section{max-width:720px;margin:0 auto;padding:44px 20px}
+h1{font-size:32px;line-height:1.3;margin:12px 0}h1 em{font-style:normal;color:var(--ac)}
+h2{font-size:22px;margin:0 0 6px}.sub{color:var(--mu);margin:0 0 20px}
+.pill{display:inline-block;background:var(--ac2);color:var(--ac);font-size:13px;padding:5px 12px;border-radius:999px;font-weight:600}
+.btn{display:inline-block;background:var(--ac);color:#fff;padding:14px 24px;border-radius:14px;text-decoration:none;font-weight:700;margin:6px 8px 6px 0}
+.btn.g{background:var(--ac2);color:var(--ac)}
+.chat{background:var(--chat);border-radius:20px;padding:16px;margin-top:28px}
+.who{font-size:13px;color:#fff;margin-bottom:6px;display:flex;gap:8px;align-items:center}.who b{width:28px;height:28px;border-radius:50%;background:var(--kk);display:flex;align-items:center;justify-content:center;font-size:15px}
+.bub{background:var(--bub);border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:14px;max-width:88%}
+.bub .t{font-weight:700}.bub .bt{margin-top:10px;background:var(--kk);color:#3a1d1d;text-align:center;padding:8px;border-radius:8px;font-weight:600}
+.stats{display:flex;gap:10px;margin-top:20px}.stats div{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center;font-size:12px;color:var(--mu)}.stats b{display:block;font-size:20px;color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}.c h3{margin:6px 0;font-size:16px}.c p{margin:0;font-size:14px;color:var(--mu)}
+.n{width:28px;height:28px;border-radius:50%;background:var(--ac);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.price{grid-template-columns:1fr}}
+.price .c.hi{border:2px solid var(--ac)}.price big{font-size:26px;font-weight:800;display:block;margin:4px 0}
+.price ul{padding-left:18px;margin:10px 0 0;font-size:14px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}details p{color:var(--mu);font-size:14px;margin:8px 0 0}
+.cta{text-align:center;background:var(--ac2);border-radius:24px;margin:0 16px}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:24px 20px 40px}
+#appv{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column}
+#appv.on{display:flex}
+#appv .bar{display:flex;align-items:center;gap:8px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--bd);background:var(--bg)}
+#appv .bar a{color:var(--ac);text-decoration:none;font-weight:700;font-size:15px}
+#appv iframe{flex:1;width:100%;border:0;background:var(--bg)}
+body.lock{overflow:hidden}
+</style>
+</head>
+<body>
+<section>
+<span class="pill">앱 설치 없음 · 카카오톡으로 도착</span>
+<h1>매주 한 번 카톡으로,<br><em>이번 주 제철 유아식</em></h1>
+<p class="sub">우리 아기 월령과 알레르기에 맞춰, 이번 주 제철 재료와 레시피 3가지를 보내드려요. 한 주 식단 고민, 한 번에 끝내요.</p>
+<a class="btn" href="#app">오늘 메뉴 미리 체험하기</a><a class="btn g" href="#how">어떻게 되나요</a>
+<div class="chat"><div class="who"><b>🍚</b>맘마톡 · 오전 8:00</div>
+<div class="bub"><div class="t">[15개월] 이번 주 제철 재료는 연어 🐟</div>오메가3와 비타민D가 풍부해서 두뇌 발달에 좋아요.<br><br>① 연어 아보카도 덮밥 · 15분<br>② 연어 두부 스테이크 · 20분<br>③ 연어 계란찜 · 15분<div class="bt">레시피 보기</div></div></div>
+<div class="stats"><div><b>12~36개월</b>월령 자동 계산</div><div><b>주 1회</b>한 번에 도착</div><div><b>3가지</b>레시피와 소요시간</div></div>
+</section>
+
+<section id="how"><h2>이렇게 됩니다</h2><p class="sub">한 번만 설정하면, 그다음은 카톡이 알아서 와요.</p>
+<div class="grid">
+<div class="c"><span class="n">1</span><h3>생년월일, 알레르기 입력</h3><p>1분이면 끝나요. 월령은 자동으로 계산해요.</p></div>
+<div class="c"><span class="n">2</span><h3>매주 카톡 도착</h3><p>이번 주 제철 재료와 효능, 레시피 3가지가 와요.</p></div>
+<div class="c"><span class="n">3</span><h3>바로 장보기</h3><p>필요한 재료는 버튼 하나로 쿠팡에서 찾아볼 수 있어요.</p></div>
+</div></section>
+
+<section><h2>맘마톡이 다른 점</h2><p class="sub">레시피 모음이 아니라 "우리 아기 오늘 식단"이에요.</p>
+<div class="grid">
+<div class="c">🌰<h3>제철 재료로</h3><p>그달 가장 맛있고 영양 좋은 재료 위주로 골라요.</p></div>
+<div class="c">👶<h3>월령별 영양소</h3><p>철분, 오메가3·9, 칼슘 등 이 시기에 챙길 영양소와 재료를 연결해요.</p></div>
+<div class="c">🥚<h3>알레르기 제외</h3><p>계란, 우유, 대두, 밀, 생선이 들어간 레시피는 빼고 보여줘요.</p></div>
+<div class="c">⏱️<h3>소요시간 표시</h3><p>바쁜 아침에도 고를 수 있게 조리시간을 먼저 알려요.</p></div>
+</div></section>
+
+<section><h2>무료로 이용해요</h2><p class="sub">맘마톡은 무료예요. 가입비도 구독료도 없어요.</p></section>
+
+<section><h2>자주 묻는 질문</h2><p class="sub"></p>
+<details><summary>앱을 설치해야 하나요?</summary><p>아니요. 카카오톡으로 받아요. 설정은 링크 한 번으로 끝나요.</p></details>
+<details><summary>몇 개월부터 이용할 수 있나요?</summary><p>12개월부터 36개월까지예요. 12개월 미만은 이유식 단계라 아직 지원하지 않아요.</p></details>
+<details><summary>레시피는 안전한가요?</summary><p>소금과 설탕은 쓰지 않는 것을 기본으로 하고, 월령에 맞는 질감과 크기를 안내해요. 다만 참고용 정보이며 의료·영양 상담이 아니에요. 알레르기나 성장 고민은 소아과 또는 영양사와 상담하세요.</p></details>
+<details><summary>알레르기가 있으면 어떻게 되나요?</summary><p>선택한 알레르기 식품이 들어간 레시피는 보여주지 않아요. 처음 먹이는 재료는 소량으로, 하나씩 지켜보세요.</p></details>
+<details><summary>무료인데 어떻게 운영하나요?</summary><p>레시피 재료를 쿠팡에서 찾아볼 수 있는 링크가 들어 있어요. 이 링크로 구매하면 맘마톡이 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받아요. 구매하지 않아도 전부 무료로 볼 수 있어요.</p></details>
+</section>
+
+<section class="cta"><h2>오늘 저녁 메뉴, 지금 확인해 보세요</h2><p class="sub">우리 아기 생년월일만 넣으면 오늘의 제철 유아식이 나와요.</p><a class="btn" href="#app">체험해 보기</a></section>
+<footer>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.<br>맘마톡 (가칭) · 영양 정보는 참고용이에요 · 일러스트는 예시 이미지예요</footer>
+<div id="appv"><div class="bar"><a href="#">← 맘마톡 소개로</a></div><iframe title="오늘의 제철 유아식" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;title&gt;오늘의 제철 유아식&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#fdf8f1;--card:#fff;--tx:#3a2f27;--mu:#8a7b6e;--ac:#e8833a;--ac2:#fdebd8;--bd:#f0e4d4;--ok:#3f8f5a;--wn:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=&quot;light&quot;]){--bg:#1d1814;--card:#2a231d;--tx:#f3e9de;--mu:#a89888;--ac:#f0954f;--ac2:#3b2c20;--bd:#3d332a;--ok:#6cc08a;--wn:#ff8a7a}}
+:root[data-theme=&quot;dark&quot;]{--bg:#1d1814;--card:#2a231d;--tx:#f3e9de;--mu:#a89888;--ac:#f0954f;--ac2:#3b2c20;--bd:#3d332a;--ok:#6cc08a;--wn:#ff8a7a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,&quot;Apple SD Gothic Neo&quot;,&quot;Noto Sans KR&quot;,&quot;Malgun Gothic&quot;,sans-serif;line-height:1.55}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:4px 0}h2{font-size:16px;margin:0 0 8px}
+.sub{color:var(--mu);font-size:13px;margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+label{font-size:13px;color:var(--mu);display:block;margin-bottom:6px}
+select,input[type=date]{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:14px;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--ac2);color:var(--ac);margin:0 4px 4px 0}
+.nut{border-left:3px solid var(--bd);padding:4px 0 4px 10px;margin:8px 0;font-size:14px}
+.nut.hit{border-color:var(--ok)}.nut b{display:block}
+.hit-t{color:var(--ok);font-size:12px}
+.big{font-size:40px;line-height:1}
+.rc{border-top:1px solid var(--bd);padding:12px 0;display:flex;gap:12px}.rc&gt;div:last-child{flex:1;min-width:0}.pic{width:56px;height:56px;flex:none;border-radius:14px;background:var(--ac2);display:flex;align-items:center;justify-content:center;font-size:30px}.buy{display:inline-block;padding:8px 14px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none;font-size:14px}.rc:first-of-type{border:0}
+.rc h3{margin:0 0 4px;font-size:15px}
+.time{color:var(--ac);font-weight:600;font-size:13px}
+.rc p{margin:4px 0;font-size:14px}.al{color:var(--wn);font-size:12px}
+.warn{font-size:13px;color:var(--mu)}.warn li{margin-bottom:4px}
+.dt{margin:6px 0}.dt summary{color:var(--ac);font-weight:600;font-size:13px;cursor:pointer}.dt ol{padding-left:18px;margin:6px 0;font-size:14px}.dt li{margin-bottom:3px}
+.row{display:flex;gap:12px;align-items:center}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;h1&gt;🥕 오늘의 제철 유아식&lt;/h1&gt;
+&lt;p class=&quot;sub&quot; id=&quot;date&quot;&gt;&lt;/p&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;label for=&quot;bd&quot;&gt;우리 아기 생년월일&lt;/label&gt;
+&lt;input type=&quot;date&quot; id=&quot;bd&quot;&gt;&lt;div class=&quot;sub&quot; id=&quot;moT&quot; style=&quot;margin:6px 0 0&quot;&gt;&lt;/div&gt;
+&lt;label style=&quot;margin-top:14px&quot;&gt;알레르기 / 못 먹는 음식 (해당되면 눌러주세요)&lt;/label&gt;
+&lt;div class=&quot;chips&quot; id=&quot;al&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;out&quot;&gt;&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;⚠️ 꼭 확인해 주세요&lt;/h2&gt;
+&lt;ul class=&quot;warn&quot;&gt;
+&lt;li&gt;소금·간장·설탕은 넣지 않거나 아주 소량만 쓰세요.&lt;/li&gt;
+&lt;li&gt;처음 먹는 재료는 소량으로, 한 번에 하나씩 3일 정도 지켜보세요.&lt;/li&gt;
+&lt;li&gt;식사 중에는 꼭 옆에서 지켜봐 주세요.&lt;/li&gt;
+&lt;li&gt;참고용 정보이며 의료·영양 상담이 아니에요. 알레르기나 성장 고민은 소아과 또는 영양사와 상담하세요.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;script&gt;
+var N={iron:&quot;철분&quot;,omega3:&quot;오메가3(DHA)&quot;,omega9:&quot;오메가9(올레산)&quot;,calcium:&quot;칼슘&quot;,vitD:&quot;비타민D&quot;,vitA:&quot;베타카로틴/비타민A&quot;,fiber:&quot;식이섬유&quot;,vitC:&quot;비타민C&quot;,zinc:&quot;아연&quot;,protein:&quot;단백질&quot;};
+var NI={
+iron:&quot;혈액·두뇌 발달. 이 시기 가장 부족하기 쉬워요.&quot;,
+omega3:&quot;두뇌·시력 발달. 생선, 들기름에 많아요.&quot;,
+omega9:&quot;건강한 지방과 에너지원. 올리브유, 아보카도에 있어요.&quot;,
+calcium:&quot;뼈와 치아 형성.&quot;,
+vitD:&quot;칼슘 흡수를 도와요. 연어, 버섯, 햇빛!&quot;,
+vitA:&quot;눈, 피부, 면역력.&quot;,
+fiber:&quot;변비 예방, 장 건강.&quot;,
+vitC:&quot;면역력, 철분 흡수를 도와요.&quot;,
+zinc:&quot;성장과 면역. 소고기에 많아요.&quot;,
+protein:&quot;근육과 성장의 기본.&quot;};
+var FOCUS={a:[&quot;iron&quot;,&quot;omega3&quot;,&quot;omega9&quot;,&quot;calcium&quot;,&quot;vitD&quot;,&quot;zinc&quot;],b:[&quot;iron&quot;,&quot;calcium&quot;,&quot;protein&quot;,&quot;fiber&quot;,&quot;vitC&quot;,&quot;omega3&quot;]};
+var ALL={eg:&quot;계란&quot;,mk:&quot;우유&quot;,so:&quot;대두(두부)&quot;,wh:&quot;밀&quot;,fs:&quot;생선&quot;};
+var ING=[
+{k:&quot;sw&quot;,n:&quot;고구마&quot;,e:&quot;🍠&quot;,nu:[&quot;vitA&quot;,&quot;fiber&quot;,&quot;vitC&quot;],ef:&quot;베타카로틴이 풍부해 눈과 면역에 좋고, 식이섬유가 변비를 줄여줘요. 10월이 맛있는 때예요.&quot;,al:[],
+r:[[&quot;고구마 올리브유 구이&quot;,15,&quot;고구마 1/2개, 올리브유 1작은술&quot;,&quot;한입 크기로 썰어 쪄서 올리브유를 살짝 둘러 팬에 노릇하게 구워요.&quot;,[]],
+[&quot;고구마 두부 완자&quot;,20,&quot;고구마, 두부 2큰술, 쌀가루&quot;,&quot;으깬 고구마와 물기 뺀 두부를 섞어 작게 빚고 쪄요.&quot;,[&quot;so&quot;]],
+[&quot;고구마 치즈 오믈렛&quot;,10,&quot;고구마 퓨레, 계란 1개, 무염 치즈&quot;,&quot;계란에 퓨레를 섞어 약불에 부치고 치즈를 올려요.&quot;,[&quot;eg&quot;,&quot;mk&quot;]]]},
+{k:&quot;pk&quot;,n:&quot;단호박&quot;,e:&quot;🎃&quot;,nu:[&quot;vitA&quot;,&quot;fiber&quot;,&quot;vitC&quot;],ef:&quot;베타카로틴과 비타민E가 많고 달콤해서 입맛 없는 아기도 잘 먹어요.&quot;,al:[],
+r:[[&quot;단호박 쌀죽&quot;,25,&quot;단호박 1/4, 불린 쌀 4큰술&quot;,&quot;쌀을 끓이다 쪄서 으깬 단호박을 넣어 푹 퍼지게 끓여요.&quot;,[]],
+[&quot;단호박 연두부 수프&quot;,15,&quot;단호박, 연두부 1/4모&quot;,&quot;쪄낸 단호박과 연두부를 물과 함께 갈아 데워요.&quot;,[&quot;so&quot;]],
+[&quot;단호박 프렌치토스트&quot;,15,&quot;식빵, 단호박 퓨레, 계란, 우유&quot;,&quot;퓨레와 계란, 우유를 섞어 식빵에 적셔 약불에 구워요.&quot;,[&quot;eg&quot;,&quot;mk&quot;,&quot;wh&quot;]]]},
+{k:&quot;cr&quot;,n:&quot;당근&quot;,e:&quot;🥕&quot;,nu:[&quot;vitA&quot;,&quot;fiber&quot;,&quot;omega9&quot;],ef:&quot;베타카로틴이 가득해요. 기름과 함께 먹으면 흡수가 훨씬 잘돼요.&quot;,al:[],
+r:[[&quot;당근 들기름 볶음밥&quot;,15,&quot;밥, 당근 다진 것, 들기름 1/2작은술&quot;,&quot;당근을 잘게 다져 살짝 익힌 뒤 밥과 섞고 불을 끄고 들기름을 둘러요.&quot;,[]],
+[&quot;당근 소고기 미트볼&quot;,25,&quot;다진 소고기, 당근, 양파&quot;,&quot;재료를 곱게 다져 섞어 작게 빚어 쪄요. 철분과 아연도 챙겨요.&quot;,[]],
+[&quot;당근 치즈 팬케이크&quot;,15,&quot;당근 간 것, 밀가루, 계란, 우유&quot;,&quot;재료를 섞어 작게 부쳐요. 간은 하지 않아도 달아요.&quot;,[&quot;eg&quot;,&quot;mk&quot;,&quot;wh&quot;]]]},
+{k:&quot;sm&quot;,n:&quot;연어&quot;,e:&quot;🐟&quot;,nu:[&quot;omega3&quot;,&quot;vitD&quot;,&quot;protein&quot;],ef:&quot;DHA 등 오메가3와 비타민D가 풍부해 두뇌 발달에 좋은 가을 생선이에요.&quot;,al:[&quot;fs&quot;],
+r:[[&quot;연어 아보카도 덮밥&quot;,15,&quot;연어 40g, 아보카도 1/4, 밥&quot;,&quot;연어를 익혀 가시를 꼼꼼히 발라 으깨고, 아보카도와 밥 위에 올려요.&quot;,[&quot;fs&quot;]],
+[&quot;연어 두부 스테이크&quot;,20,&quot;연어, 두부 2큰술, 다진 양파&quot;,&quot;연어와 두부를 섞어 작게 빚어 약불에 구워요.&quot;,[&quot;fs&quot;,&quot;so&quot;]],
+[&quot;연어 계란찜&quot;,15,&quot;연어 30g, 계란 1개, 물&quot;,&quot;익혀 으깬 연어를 풀어놓은 계란에 넣고 중탕으로 쪄요.&quot;,[&quot;fs&quot;,&quot;eg&quot;]]]},
+{k:&quot;br&quot;,n:&quot;브로콜리&quot;,e:&quot;🥦&quot;,nu:[&quot;vitC&quot;,&quot;iron&quot;,&quot;calcium&quot;,&quot;fiber&quot;],ef:&quot;비타민C가 철분 흡수를 도와주고 칼슘, 엽산도 있어요.&quot;,al:[],
+r:[[&quot;브로콜리 소고기 리소토&quot;,25,&quot;다진 소고기, 브로콜리 꽃, 밥&quot;,&quot;소고기를 볶다 밥과 물을 넣고 끓이다 잘게 다진 브로콜리를 넣어요.&quot;,[]],
+[&quot;브로콜리 두부무침&quot;,10,&quot;데친 브로콜리, 두부 3큰술, 참기름 몇 방울&quot;,&quot;부드럽게 데친 브로콜리를 다져 으깬 두부와 무쳐요.&quot;,[&quot;so&quot;]],
+[&quot;브로콜리 치즈 핑거&quot;,15,&quot;브로콜리, 계란, 무염 치즈&quot;,&quot;다진 브로콜리와 계란, 치즈를 섞어 납작하게 구워 길게 잘라요.&quot;,[&quot;eg&quot;,&quot;mk&quot;]]]},
+{k:&quot;sp&quot;,n:&quot;시금치&quot;,e:&quot;🌿&quot;,nu:[&quot;iron&quot;,&quot;vitC&quot;,&quot;vitA&quot;],ef:&quot;철분과 엽산이 풍부한 가을 채소예요. 소고기와 먹으면 철분 보충에 좋아요.&quot;,al:[],
+r:[[&quot;시금치 소고기죽&quot;,25,&quot;다진 소고기, 시금치 잎, 불린 쌀&quot;,&quot;쌀과 소고기를 푹 끓이다 데친 시금치를 곱게 다져 넣어요.&quot;,[]],
+[&quot;시금치 계란말이&quot;,10,&quot;시금치 다진 것, 계란 1개&quot;,&quot;데쳐 짠 시금치를 계란에 섞어 얇게 말아요.&quot;,[&quot;eg&quot;]],
+[&quot;시금치 바나나 팬케이크&quot;,15,&quot;시금치 퓨레, 바나나, 계란, 밀가루&quot;,&quot;바나나를 으깨 재료와 섞고 작게 부쳐요.&quot;,[&quot;eg&quot;,&quot;wh&quot;]]]}
+];
+var $=function(i){return document.getElementById(i)};
+var st={mo:15,al:[]};
+try{var s=JSON.parse(localStorage.getItem(&quot;tf&quot;)||&quot;null&quot;);if(s&amp;&amp;s.mo)st=s}catch(e){}
+var d=new Date();
+$(&quot;date&quot;).textContent=(d.getMonth()+1)+&quot;월 &quot;+d.getDate()+&quot;일 · 이번 달 제철 재료로 골라드려요&quot;;
+var sel=$(&quot;bd&quot;);
+function iso(x){return x.getFullYear()+&quot;-&quot;+(&quot;0&quot;+(x.getMonth()+1)).slice(-2)+&quot;-&quot;+(&quot;0&quot;+x.getDate()).slice(-2)}
+if(!st.bd){var t=new Date();t.setMonth(t.getMonth()-(st.mo||15));st.bd=iso(t)}
+sel.value=st.bd;sel.max=iso(new Date());
+function calc(){var b=new Date(st.bd);if(isNaN(b))return 0;var n=new Date();var m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()&lt;b.getDate())m--;return Math.max(m,0)}
+var ac=$(&quot;al&quot;);
+Object.keys(ALL).forEach(function(k){var b=document.createElement(&quot;button&quot;);b.className=&quot;chip&quot;+(st.al.indexOf(k)&gt;-1?&quot; on&quot;:&quot;&quot;);b.textContent=ALL[k];b.onclick=function(){var i=st.al.indexOf(k);if(i&gt;-1)st.al.splice(i,1);else st.al.push(k);b.classList.toggle(&quot;on&quot;);render()};ac.appendChild(b)});
+sel.onchange=function(){if(sel.value){st.bd=sel.value;render()}};
+var A={&quot;고구마 올리브유 구이&quot;:[&quot;pl&quot;,&quot;#d9822b&quot;,&quot;#f2b84b&quot;],&quot;고구마 두부 완자&quot;:[&quot;pl&quot;,&quot;#e3a04a&quot;,&quot;#fff&quot;],&quot;고구마 치즈 오믈렛&quot;:[&quot;fl&quot;,&quot;#f4c542&quot;,&quot;#e8833a&quot;],&quot;단호박 쌀죽&quot;:[&quot;bw&quot;,&quot;#f0a53a&quot;,&quot;#fff&quot;],&quot;단호박 연두부 수프&quot;:[&quot;bw&quot;,&quot;#f2b04a&quot;,&quot;#7aa05a&quot;],&quot;단호박 프렌치토스트&quot;:[&quot;fl&quot;,&quot;#e2a35a&quot;,&quot;#f4e3a0&quot;],&quot;당근 들기름 볶음밥&quot;:[&quot;bw&quot;,&quot;#f3e2b3&quot;,&quot;#e8833a&quot;],&quot;당근 소고기 미트볼&quot;:[&quot;pl&quot;,&quot;#a8623a&quot;,&quot;#e8833a&quot;],&quot;당근 치즈 팬케이크&quot;:[&quot;fl&quot;,&quot;#e9b872&quot;,&quot;#e8833a&quot;],&quot;연어 아보카도 덮밥&quot;:[&quot;bw&quot;,&quot;#f8f0e0&quot;,&quot;#f2866b&quot;],&quot;연어 두부 스테이크&quot;:[&quot;pl&quot;,&quot;#f09a7a&quot;,&quot;#fff&quot;],&quot;연어 계란찜&quot;:[&quot;bw&quot;,&quot;#f7d96b&quot;,&quot;#f2866b&quot;],&quot;브로콜리 소고기 리소토&quot;:[&quot;bw&quot;,&quot;#f3e6c8&quot;,&quot;#4f9a52&quot;],&quot;브로콜리 두부무침&quot;:[&quot;pl&quot;,&quot;#e6edcf&quot;,&quot;#4f9a52&quot;],&quot;브로콜리 치즈 핑거&quot;:[&quot;fl&quot;,&quot;#7fb35a&quot;,&quot;#f4d35e&quot;],&quot;시금치 소고기죽&quot;:[&quot;bw&quot;,&quot;#9cc07a&quot;,&quot;#a8623a&quot;],&quot;시금치 계란말이&quot;:[&quot;fl&quot;,&quot;#f4d35e&quot;,&quot;#4f9a52&quot;],&quot;시금치 바나나 팬케이크&quot;:[&quot;fl&quot;,&quot;#8fbf6a&quot;,&quot;#f4e08a&quot;]};
+function art(n){var a=A[n]||[&quot;bw&quot;,&quot;#e8833a&quot;,&quot;#7aa05a&quot;],c=a[1],d=a[2],P=&#x27;fill=&quot;#f7efe4&quot; stroke=&quot;#d9c8b4&quot; stroke-width=&quot;1.5&quot;&#x27;,s=&#x27;&lt;svg viewBox=&quot;0 0 56 56&quot; width=&quot;56&quot; height=&quot;56&quot; aria-hidden=&quot;true&quot;&gt;&#x27;;
+if(a[0]==&quot;bw&quot;)s+=&#x27;&lt;path d=&quot;M7 27h42a21 20 0 0 1-42 0z&quot; &#x27;+P+&#x27;/&gt;&lt;ellipse cx=&quot;28&quot; cy=&quot;27&quot; rx=&quot;21&quot; ry=&quot;6&quot; fill=&quot;&#x27;+c+&#x27;&quot;/&gt;&lt;circle cx=&quot;21&quot; cy=&quot;26&quot; r=&quot;2.4&quot; fill=&quot;&#x27;+d+&#x27;&quot;/&gt;&lt;circle cx=&quot;30&quot; cy=&quot;28&quot; r=&quot;2.4&quot; fill=&quot;&#x27;+d+&#x27;&quot;/&gt;&lt;circle cx=&quot;37&quot; cy=&quot;25.5&quot; r=&quot;2.2&quot; fill=&quot;&#x27;+d+&#x27;&quot;/&gt;&lt;path d=&quot;M7 27a21 6 0 0 0 42 0&quot; fill=&quot;none&quot; stroke=&quot;#d9c8b4&quot; stroke-width=&quot;1.5&quot;/&gt;&#x27;;
+else if(a[0]==&quot;pl&quot;)s+=&#x27;&lt;ellipse cx=&quot;28&quot; cy=&quot;36&quot; rx=&quot;25&quot; ry=&quot;11&quot; &#x27;+P+&#x27;/&gt;&lt;circle cx=&quot;19&quot; cy=&quot;34&quot; r=&quot;7&quot; fill=&quot;&#x27;+c+&#x27;&quot;/&gt;&lt;circle cx=&quot;31&quot; cy=&quot;31&quot; r=&quot;7&quot; fill=&quot;&#x27;+c+&#x27;&quot;/&gt;&lt;circle cx=&quot;38&quot; cy=&quot;38&quot; r=&quot;6.5&quot; fill=&quot;&#x27;+c+&#x27;&quot;/&gt;&lt;circle cx=&quot;17&quot; cy=&quot;32&quot; r=&quot;1.6&quot; fill=&quot;&#x27;+d+&#x27;&quot;/&gt;&lt;circle cx=&quot;29&quot; cy=&quot;29&quot; r=&quot;1.6&quot; fill=&quot;&#x27;+d+&#x27;&quot;/&gt;&lt;circle cx=&quot;36&quot; cy=&quot;36&quot; r=&quot;1.6&quot; fill=&quot;&#x27;+d+&#x27;&quot;/&gt;&#x27;;
+else s+=&#x27;&lt;ellipse cx=&quot;28&quot; cy=&quot;38&quot; rx=&quot;25&quot; ry=&quot;10&quot; &#x27;+P+&#x27;/&gt;&lt;rect x=&quot;11&quot; y=&quot;30&quot; width=&quot;34&quot; height=&quot;7&quot; rx=&quot;3.5&quot; fill=&quot;&#x27;+c+&#x27;&quot;/&gt;&lt;rect x=&quot;13&quot; y=&quot;24&quot; width=&quot;30&quot; height=&quot;7&quot; rx=&quot;3.5&quot; fill=&quot;&#x27;+c+&#x27;&quot; stroke=&quot;#fff&quot; stroke-opacity=&quot;.4&quot;/&gt;&lt;circle cx=&quot;22&quot; cy=&quot;23&quot; r=&quot;2.6&quot; fill=&quot;&#x27;+d+&#x27;&quot;/&gt;&lt;circle cx=&quot;32&quot; cy=&quot;22.5&quot; r=&quot;2.2&quot; fill=&quot;&#x27;+d+&#x27;&quot;/&gt;&lt;circle cx=&quot;28&quot; cy=&quot;26&quot; r=&quot;1.6&quot; fill=&quot;&#x27;+d+&#x27;&quot;/&gt;&#x27;;
+return s+&#x27;&lt;/svg&gt;&#x27;}
+var S={&quot;고구마 올리브유 구이&quot;: &quot;고구마 1/2개는 껍질을 벗기고 깨끗이 씻어요.|1cm 두께 막대나 한입 크기로 썰어요.|김 오른 찜기에서 10분 정도, 젓가락이 쉽게 들어갈 때까지 쪄요.|팬에 올리브유 1작은술을 두르고 약불에서 겉면만 노릇하게 구워요.|충분히 식힌 뒤 월령에 맞는 크기인지 확인하고 주세요.&quot;, &quot;고구마 두부 완자&quot;: &quot;고구마를 쪄서 포크로 곱게 으깨요.|두부 2큰술은 끓는 물에 데쳐 물기를 꼭 짜요.|으깬 고구마, 두부, 쌀가루 1큰술을 섞어요.|한입 크기로 동글게 빚어요.|찜기에서 7~8분 쪄 속까지 익히고 식혀 주세요.&quot;, &quot;고구마 치즈 오믈렛&quot;: &quot;쪄서 으깬 고구마 2큰술을 준비해요.|계란 1개를 풀어 고구마와 섞어요.|약불 팬에 기름을 아주 조금 두르고 부어요.|윗면이 마르면 무염 치즈를 올리고 반으로 접어요. 계란은 속까지 완전히 익혀요.|식혀서 한입 크기로 잘라 주세요.&quot;, &quot;단호박 쌀죽&quot;: &quot;쌀 4큰술을 30분 정도 불려요.|단호박 1/4개는 씨를 빼고 껍질을 벗겨 쪄요.|냄비에 불린 쌀과 물 1컵을 넣고 약불에서 저어가며 끓여요.|쌀알이 퍼지면 으깬 단호박을 넣고 5분 더 끓여요.|식혀서 온도를 확인하고 주세요.&quot;, &quot;단호박 연두부 수프&quot;: &quot;단호박을 쪄서 껍질을 제거해요.|연두부 1/4모, 단호박, 물 1/2컵을 믹서에 갈아요.|냄비에 옮겨 약불에서 저어가며 데워요.|되직하면 물로 농도를 맞춰요.|식혀서 주세요.&quot;, &quot;단호박 프렌치토스트&quot;: &quot;단호박 퓨레 2큰술, 계란 1개, 우유 3큰술을 섞어요.|식빵은 가장자리를 떼고 한입 크기로 잘라요.|식빵을 계란물에 충분히 적셔요.|약불 팬에서 양면을 속까지 익을 때까지 구워요.|식혀서 작게 잘라 주세요.&quot;, &quot;당근 들기름 볶음밥&quot;: &quot;당근 2큰술 분량을 아주 잘게 다져요.|팬에 물 2큰술과 당근을 넣고 부드러워질 때까지 볶아요.|밥 1/2공기를 넣고 섞으며 볶아요.|불을 끄고 들기름 1/2작은술을 둘러 섞어요. 들기름은 열에 약해서 마지막에 넣어요.|식혀서 주세요.&quot;, &quot;당근 소고기 미트볼&quot;: &quot;다진 소고기 40g은 키친타월로 핏물을 제거해요.|당근과 양파를 곱게 다져요.|소고기, 채소, 쌀가루 1큰술을 섞어 치대요.|작고 동그랗게 빚어요.|찜기에서 10분 정도 속까지 익혀요. 반을 갈라 분홍색이 없는지 확인해요.&quot;, &quot;당근 치즈 팬케이크&quot;: &quot;당근 1큰술을 곱게 갈아요.|밀가루 3큰술, 계란 1개, 우유 3큰술, 당근을 섞어요.|약불 팬에 작게 한 숟가락씩 올려요.|표면에 기포가 생기면 뒤집어 속까지 익혀요.|식혀서 한입 크기로 주세요.&quot;, &quot;연어 아보카도 덮밥&quot;: &quot;연어 40g을 찜기에서 8분 정도 완전히 익혀요.|가시가 없는지 손으로 꼼꼼히 확인하며 살을 발라 잘게 으깨요.|잘 익은 아보카도 1/4개를 포크로 으깨요.|밥 위에 연어와 아보카도를 올려요.|잘 섞어서 식혀 주세요.&quot;, &quot;연어 두부 스테이크&quot;: &quot;연어 40g을 쪄서 가시를 제거하고 으깨요.|두부 2큰술은 데쳐 물기를 꼭 짜요.|양파를 곱게 다져 연어, 두부와 섞어요.|납작하게 빚어요.|약불에서 양면을 속까지 익히고 식혀 주세요.&quot;, &quot;연어 계란찜&quot;: &quot;연어를 쪄서 가시를 제거하고 잘게 으깨요.|계란 1개에 물 3큰술을 섞어 체에 걸러요.|내열 용기에 연어와 계란물을 담고 덮개를 덮어요.|찜기에서 약불로 10~12분, 속까지 익혀요.|한 김 식힌 뒤 주세요.&quot;, &quot;브로콜리 소고기 리소토&quot;: &quot;소고기 40g을 다져 핏물을 빼요.|브로콜리 꽃부분을 데쳐 아주 잘게 다져요.|팬에 소고기를 볶다가 밥과 물 1컵을 넣고 끓여요.|밥이 퍼지면 브로콜리를 넣고 3분 더 끓여요.|식혀서 주세요.&quot;, &quot;브로콜리 두부무침&quot;: &quot;브로콜리를 부드럽게 데쳐 잘게 다져요.|두부 3큰술은 데쳐 물기를 짜고 으깨요.|두부와 브로콜리를 섞고 참기름 몇 방울만 넣어요.|소금 등 간은 하지 않아요.|월령에 맞게 크기를 조절해 주세요.&quot;, &quot;브로콜리 치즈 핑거&quot;: &quot;브로콜리를 데쳐 잘게 다져요.|계란 1개, 브로콜리, 무염 치즈 1장을 섞어요.|약불 팬에 납작하게 펴서 양면을 속까지 익혀요.|식으면 손가락 굵기로 길게 잘라요.|부드러운지 확인하고 주세요.&quot;, &quot;시금치 소고기죽&quot;: &quot;쌀 4큰술을 30분 불리고 소고기 30g은 다져요.|냄비에 쌀, 소고기, 물 1컵을 넣고 약불로 끓여요.|시금치 잎을 데쳐 물기를 짜고 곱게 다져요.|죽이 퍼지면 시금치를 넣고 3분 더 끓여요.|식혀서 주세요.&quot;, &quot;시금치 계란말이&quot;: &quot;시금치를 데쳐 물기를 꼭 짜고 잘게 다져요.|계란 1개와 시금치를 섞어요.|약불 팬에 얇게 부어 돌돌 말아요.|속까지 익도록 약불에서 한 번 더 굴려요.|식혀서 한입 크기로 잘라 주세요.&quot;, &quot;시금치 바나나 팬케이크&quot;: &quot;바나나 1/2개를 포크로 으깨요.|시금치 퓨레 1큰술(데친 시금치를 곱게 간 것), 계란 1개, 밀가루 3큰술을 섞어요.|약불 팬에 작게 한 숟가락씩 올려요.|양면을 속까지 익혀요.|식혀서 주세요.&quot;};
+function steps(n){var t=S[n];if(!t)return&#x27;&#x27;;return&#x27;&lt;details class=&quot;dt&quot;&gt;&lt;summary&gt;단계별 자세한 레시피&lt;/summary&gt;&lt;ol&gt;&#x27;+t.split(&#x27;|&#x27;).map(function(x){return&#x27;&lt;li&gt;&#x27;+x+&#x27;&lt;/li&gt;&#x27;}).join(&#x27;&#x27;)+&#x27;&lt;/ol&gt;&lt;/details&gt;&#x27;}
+var pick=null;
+function ok(r){return !r[4].some(function(a){return st.al.indexOf(a)&gt;-1})}
+function render(){
+st.mo=calc();$(&quot;moT&quot;).textContent=&quot;만 &quot;+st.mo+&quot;개월&quot;;
+try{localStorage.setItem(&quot;tf&quot;,JSON.stringify(st))}catch(e){}
+if(st.mo&lt;12){$(&quot;out&quot;).innerHTML=&#x27;&lt;div class=&quot;card&quot;&gt;12개월 미만은 이유식 단계라 아직 지원하지 않아요. 소아과 이유식 가이드를 따라 주세요.&lt;/div&gt;&#x27;;return}
+var foc=FOCUS[st.mo&lt;24?&quot;a&quot;:&quot;b&quot;];
+var av=ING.filter(function(g){return !g.al.some(function(a){return st.al.indexOf(a)&gt;-1})&amp;&amp;g.r.some(ok)});
+av.forEach(function(g){g.sc=g.nu.filter(function(n){return foc.indexOf(n)&gt;-1}).length});
+var rk=av.slice().sort(function(a,b){return b.sc-a.sc});
+var day=Math.floor(d/864e5);
+var cur=av.filter(function(g){return g.k===pick})[0]||rk[day%Math.min(3,rk.length)];
+var h=&#x27;&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;👶 &#x27;+st.mo+&#x27;개월에 챙기면 좋은 영양소&lt;/h2&gt;&#x27;;
+foc.forEach(function(n){var hit=cur&amp;&amp;cur.nu.indexOf(n)&gt;-1;h+=&#x27;&lt;div class=&quot;nut&#x27;+(hit?&#x27; hit&#x27;:&#x27;&#x27;)+&#x27;&quot;&gt;&lt;b&gt;&#x27;+N[n]+(hit?&#x27; &lt;span class=&quot;hit-t&quot;&gt;← 오늘 재료에 있어요&lt;/span&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/b&gt;&#x27;+NI[n]+&#x27;&lt;/div&gt;&#x27;});
+h+=&#x27;&lt;p class=&quot;warn&quot;&gt;오메가6는 일반 식물성 기름과 일상 식단으로 대부분 충분해서, 오메가3와 오메가9 위주로 챙기면 돼요.&lt;/p&gt;&lt;/div&gt;&#x27;;
+if(!cur){h+=&#x27;&lt;div class=&quot;card&quot;&gt;선택한 알레르기를 제외하면 보여드릴 레시피가 없어요. 소아과 상담을 권해요.&lt;/div&gt;&#x27;}
+else{
+h+=&#x27;&lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;big&quot;&gt;&#x27;+cur.e+&#x27;&lt;/div&gt;&lt;div&gt;&lt;h2 style=&quot;margin:0&quot;&gt;오늘의 제철 재료: &#x27;+cur.n+&#x27;&lt;/h2&gt;&lt;/div&gt;&lt;/div&gt;&lt;p&gt;&#x27;+cur.ef+&#x27;&lt;/p&gt;&#x27;;
+cur.nu.forEach(function(n){h+=&#x27;&lt;span class=&quot;tag&quot;&gt;&#x27;+N[n]+&#x27;&lt;/span&gt;&#x27;});
+h+=&#x27;&lt;p&gt;&lt;a class=&quot;buy&quot; href=&quot;https://www.coupang.com/np/search?q=&#x27;+encodeURIComponent(cur.n)+&#x27;&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;🛒 쿠팡에서 &#x27;+cur.n+&#x27; 찾아보기&lt;/a&gt;&lt;/p&gt;&lt;p class=&quot;warn&quot;&gt;쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 받을 수 있어요.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;🍽️ 레시피 3가지&lt;/h2&gt;&#x27;;
+cur.r.filter(ok).forEach(function(r){h+=&#x27;&lt;div class=&quot;rc&quot;&gt;&lt;div class=&quot;pic&quot;&gt;&#x27;+art(r[0])+&#x27;&lt;/div&gt;&lt;div&gt;&lt;h3&gt;&#x27;+r[0]+&#x27; &lt;span class=&quot;time&quot;&gt;⏱ &#x27;+r[1]+&#x27;분&lt;/span&gt;&lt;/h3&gt;&lt;p&gt;재료: &#x27;+r[2]+&#x27;&lt;/p&gt;&lt;p&gt;&#x27;+r[3]+&#x27;&lt;/p&gt;&#x27;+steps(r[0])+(r[4].length?&#x27;&lt;div class=&quot;al&quot;&gt;포함: &#x27;+r[4].map(function(a){return ALL[a]}).join(&quot;, &quot;)+&#x27;&lt;/div&gt;&#x27;:&#x27;&#x27;)+&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;});
+h+=&#x27;&lt;p class=&quot;warn&quot;&gt;일러스트는 예시 이미지예요. &#x27;+(st.mo&lt;18?&#x27;이 시기에는 부드럽게 익혀 잘게 다지거나 손가락 크기로 주세요.&#x27;:&#x27;한입 크기로 작게 잘라 주고, 단단한 재료는 충분히 익혀 주세요.&#x27;)+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;;
+h+=&#x27;&lt;div class=&quot;card&quot;&gt;&lt;h2&gt;다른 제철 재료 보기&lt;/h2&gt;&lt;div class=&quot;chips&quot;&gt;&#x27;;
+av.forEach(function(g){h+=&#x27;&lt;button class=&quot;chip&#x27;+(g===cur?&#x27; on&#x27;:&#x27;&#x27;)+&#x27;&quot; data-k=&quot;&#x27;+g.k+&#x27;&quot;&gt;&#x27;+g.e+&#x27; &#x27;+g.n+&#x27;&lt;/button&gt;&#x27;});
+h+=&#x27;&lt;/div&gt;&lt;/div&gt;&#x27;}
+$(&quot;out&quot;).innerHTML=h;
+Array.prototype.forEach.call($(&quot;out&quot;).querySelectorAll(&quot;[data-k]&quot;),function(b){b.onclick=function(){pick=b.dataset.k;render()}})
+}
+render();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div>
+<script>
+function route(){var on=location.hash==='#app';document.getElementById('appv').classList.toggle('on',on);document.body.classList.toggle('lock',on)}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
